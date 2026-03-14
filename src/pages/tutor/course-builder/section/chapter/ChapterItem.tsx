@@ -107,15 +107,12 @@ export default function ChapterItem({
                 isSelected ? "border-primary/50 bg-primary/5" : "border-muted/60 hover:bg-muted/30"
             )}
         >
-            <button
-                type="button"
-                className={cn(
-                    "min-w-0 rounded-md p-1 text-left transition-colors",
-                    "focus:outline-none focus:ring-2 focus:ring-primary/40"
-                )}
-                onClick={() => onSelect(chapter.id)}
-            >
-                {isEditing ? (
+            {isEditing ? (
+                <div
+                    className={cn(
+                        "min-w-0 rounded-md p-1 text-left transition-colors"
+                    )}
+                >
                     <Input
                         ref={inputRef}
                         value={draftTitle}
@@ -134,7 +131,16 @@ export default function ChapterItem({
                         aria-label={t("tutor.rename_chapter")}
                         disabled={readOnly}
                     />
-                ) : (
+                </div>
+            ) : (
+                <button
+                    type="button"
+                    className={cn(
+                        "min-w-0 rounded-md p-1 text-left transition-colors",
+                        "focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    )}
+                    onClick={() => onSelect(chapter.id)}
+                >
                     <div className="min-w-0">
                         <h4 className="text-sm font-semibold">
                             {t("tutor.chapter_number", {number: index + 1})} —{" "}
@@ -150,8 +156,8 @@ export default function ChapterItem({
                             </span>
                         </div>
                     </div>
-                )}
-            </button>
+                </button>
+            )}
 
             <div className="flex items-center gap-1">
                 <Button

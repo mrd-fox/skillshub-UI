@@ -167,9 +167,11 @@ export default function SectionItem({
                     />
                 </div>
 
-                <AccordionTrigger className="w-full min-w-0 py-0 no-underline hover:no-underline">
-                    <div className="min-w-0 max-w-full text-left">
-                        {isEditing ? (
+                {isEditing ? (
+                    <div
+                        className="flex flex-1 items-start justify-between gap-4 rounded-md py-0 text-left text-sm font-medium w-full min-w-0 no-underline"
+                    >
+                        <div className="min-w-0 max-w-full text-left">
                             <Input
                                 ref={inputRef}
                                 value={draftTitle}
@@ -188,18 +190,20 @@ export default function SectionItem({
                                 aria-label={t("tutor.rename_section")}
                                 disabled={readOnly}
                             />
-                        ) : (
-                            <>
-                                <h3 className="truncate font-semibold">
-                                    {index + 1}. {section.title || t("tutor.untitled_section")}
-                                </h3>
-                                <div className="text-xs text-muted-foreground">
-                                    {chaptersLabel}
-                                </div>
-                            </>
-                        )}
+                        </div>
                     </div>
-                </AccordionTrigger>
+                ) : (
+                    <AccordionTrigger className="w-full min-w-0 py-0 no-underline hover:no-underline">
+                        <div className="min-w-0 max-w-full text-left">
+                            <h3 className="truncate font-semibold">
+                                {index + 1}. {section.title || t("tutor.untitled_section")}
+                            </h3>
+                            <div className="text-xs text-muted-foreground">
+                                {chaptersLabel}
+                            </div>
+                        </div>
+                    </AccordionTrigger>
+                )}
             </div>
 
             <AccordionContent className="px-3 pb-4">

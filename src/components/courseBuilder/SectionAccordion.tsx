@@ -92,14 +92,15 @@ export function SectionAccordion({onChange}: { onChange: (sections: Section[]) =
                     <AccordionItem key={section.id} value={`section-${section.id}`}>
                         {/* En-tête section */}
                         <div className="flex items-center justify-between mb-3">
-                            <h3 className="text-lg font-semibold text-gray-800">
+                            <h2 className="text-lg font-semibold text-gray-800">
                                 {t("tutor.section_number", {number: i + 1})}
-                            </h3>
+                            </h2>
                             <Button
                                 variant="ghost"
                                 size="icon"
                                 onClick={() => removeSection(section.id)}
                                 className="!text-[#E33335] hover:!text-[#b02224]"
+                                aria-label={`${t("tutor.delete_section")} ${i + 1}`}
                             >
                                 <Trash2 className="w-4 h-4"/>
                             </Button>
@@ -135,6 +136,7 @@ export function SectionAccordion({onChange}: { onChange: (sections: Section[]) =
                                         size="icon"
                                         onClick={() => removeChapter(section.id, ch.id)}
                                         className="!text-[#E33335] hover:!text-[#b02224]"
+                                        aria-label={`${t("tutor.delete_chapter")} ${j + 1}`}
                                     >
                                         <Trash2 className="w-4 h-4"/>
                                     </Button>
@@ -146,7 +148,7 @@ export function SectionAccordion({onChange}: { onChange: (sections: Section[]) =
                         <Button
                             variant="secondary"
                             onClick={() => addChapter(section.id)}
-                            className="mt-4 !bg-[#E6EDFF] !text-[#2A6AEE] hover:!bg-[#d6e3ff]"
+                            className="mt-4 !bg-[#E6EDFF] !text-[#2259BF] hover:!bg-[#d6e3ff]"
                         >
                             <Plus className="w-4 h-4 mr-2"/> {t("tutor.add_chapter")}
                         </Button>

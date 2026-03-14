@@ -62,6 +62,8 @@
     "teach": "Teach on Skillhub",
     "account": "My Account",
     "profile": "My Profile",
+    "wishlist": "Wishlist",
+    "cart": "Shopping cart",
     "errors": {
       "profile_load_failed": "Unable to load your profile. Please try again.",
       "profile_unavailable": "Internal profile unavailable. Action not possible.",

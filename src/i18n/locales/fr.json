@@ -62,6 +62,8 @@
     "teach": "Enseigner sur Skillhub",
     "account": "Mon compte",
     "profile": "Mon profil",
+    "wishlist": "Liste de souhaits",
+    "cart": "Panier",
     "errors": {
       "profile_load_failed": "Impossible de charger votre profil. Réessayez.",
       "profile_unavailable": "Profil interne indisponible. Action impossible.",

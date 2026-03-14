@@ -190,9 +190,9 @@ export default function SectionItem({
                             />
                         ) : (
                             <>
-                                <div className="truncate font-semibold">
+                                <h3 className="truncate font-semibold">
                                     {index + 1}. {section.title || t("tutor.untitled_section")}
-                                </div>
+                                </h3>
                                 <div className="text-xs text-muted-foreground">
                                     {chaptersLabel}
                                 </div>

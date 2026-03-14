@@ -104,8 +104,9 @@ export default function CreateCourseForm({sections}: { sections: any[] }) {
             className="bg-white p-6 rounded-xl shadow-md space-y-6 border border-gray-100"
         >
             <div className="space-y-2">
-                <label className="font-medium text-sm">{t("tutor.form_course_title")}</label>
+                <label htmlFor="course-title" className="font-medium text-sm">{t("tutor.form_course_title")}</label>
                 <Input
+                    id="course-title"
                     placeholder={t("tutor.form_title_placeholder")}
                     value={form.title}
                     onChange={(e) => handleChange("title", e.target.value)}
@@ -114,8 +115,9 @@ export default function CreateCourseForm({sections}: { sections: any[] }) {
             </div>
 
             <div className="space-y-2">
-                <label className="font-medium text-sm">{t("tutor.description")}</label>
+                <label htmlFor="course-description" className="font-medium text-sm">{t("tutor.description")}</label>
                 <Textarea
+                    id="course-description"
                     placeholder={t("tutor.form_description_placeholder")}
                     value={form.description}
                     onChange={(e) => handleChange("description", e.target.value)}
@@ -124,8 +126,9 @@ export default function CreateCourseForm({sections}: { sections: any[] }) {
             </div>
 
             <div className="space-y-2">
-                <label className="font-medium text-sm">{t("tutor.form_price_label")}</label>
+                <label htmlFor="course-price" className="font-medium text-sm">{t("tutor.form_price_label")}</label>
                 <Input
+                    id="course-price"
                     type="text"
                     placeholder="0"
                     value={form.priceInput}

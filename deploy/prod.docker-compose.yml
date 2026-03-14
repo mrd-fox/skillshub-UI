@@ -3,7 +3,7 @@ version: "3.9"
 services:
   frontend:
     container_name: skillshub-frontend
-    image: ghcr.io/${GITHUB_REPOSITORY:-mrd-fox/skillshub-frontend}:latest
+    image: ${FRONTEND_IMAGE}:${FRONTEND_TAG}
     restart: unless-stopped
     networks:
       - skillshub-net

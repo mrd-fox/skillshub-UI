@@ -136,12 +136,12 @@ export default function ChapterItem({
                     />
                 ) : (
                     <div className="min-w-0">
-                        <div className="text-sm font-semibold">
+                        <h4 className="text-sm font-semibold">
                             {t("tutor.chapter_number", {number: index + 1})} —{" "}
                             <span className="font-semibold">
                                 {chapter.title || t("common.untitled")}
                             </span>
-                        </div>
+                        </h4>
 
                         <div className="mt-1 text-xs text-muted-foreground">
                             {t("tutor.video_status")}:{" "}

@@ -143,6 +143,7 @@ const Header: FC<HeaderProps> = ({logoSize = 150}) => {
                     <Input
                         type="search"
                         placeholder={t("header.search")}
+                        aria-label={t("header.search")}
                         className="w-full"
                     />
                 </div>
@@ -201,8 +202,14 @@ const Header: FC<HeaderProps> = ({logoSize = 150}) => {
                         </Button>
                     )}
 
-                    <Heart className="w-5 h-5 cursor-pointer text-gray-700 hover:text-red-500 transition"/>
-                    <ShoppingCart className="w-5 h-5 cursor-pointer text-gray-700"/>
+                    <button type="button" aria-label={t("header.wishlist")}
+                            className="cursor-pointer text-gray-700 hover:text-red-500 transition bg-transparent border-0 p-0">
+                        <Heart className="w-5 h-5" aria-hidden="true"/>
+                    </button>
+                    <button type="button" aria-label={t("header.cart")}
+                            className="inline-flex items-center cursor-pointer text-gray-700 bg-transparent border-0 p-0">
+                        <ShoppingCart className="w-5 h-5" aria-hidden="true"/>
+                    </button>
                 </div>
             </div>
 

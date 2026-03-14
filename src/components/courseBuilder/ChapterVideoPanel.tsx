@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useRef, useState} from "react";
+import {useEffect, useId, useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import * as tus from "tus-js-client";
 
@@ -150,6 +150,7 @@ export default function ChapterVideoPanel(props: Readonly<Props>) {
         return normalizeStatus(video?.status);
     }, [video?.status]);
 
+    const progressLabelId = useId();
     const hasVideo = useMemo(() => {
         const anyVideo = video as unknown as { videoId?: string | null } | null;
         if (!anyVideo) {
@@ -535,8 +536,10 @@ export default function ChapterVideoPanel(props: Readonly<Props>) {
                 ) : null}
 
                 <div className="space-y-2">
-                    <div className="text-xs font-medium">{t("tutor.video_file_label")}</div>
+                    <label htmlFor="video-file-input"
+                           className="text-xs font-medium">{t("tutor.video_file_label")}</label>
                     <Input
+                        id="video-file-input"
                         ref={fileInputRef}
                         type="file"
                         accept="video/*"
@@ -562,12 +565,17 @@ export default function ChapterVideoPanel(props: Readonly<Props>) {
 
                 <div className="space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                        <span className="text-muted-foreground">{t("tutor.video_progress")}</span>
+                <span id={progressLabelId} className="text-muted-foreground">
+                    {t("tutor.video_progress")}
+                </span>
                         <span className="tabular-nums">{progressPct}%</span>
                     </div>
-                    <Progress value={progressPct}/>
+                    <Progress
+                        value={progressPct}
+                        aria-labelledby={progressLabelId}
+                        aria-valuetext={`${progressPct}%`}
+                    />
                 </div>
-
                 <div className="text-sm text-muted-foreground">{message}</div>
             </div>
         </div>

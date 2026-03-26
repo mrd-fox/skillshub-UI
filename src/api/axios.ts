@@ -5,6 +5,8 @@ import i18n from "@/i18n";
 export type ApiError = {
     status: number;
     message: string;
+    /** Backend error type identifier (e.g. "course-already-exists"). Never displayed raw to the user. */
+    title?: string;
 };
 
 // Global guard to prevent toast spam + redirect loops
@@ -111,6 +113,15 @@ api.interceptors.response.use(
             status,
             message,
         };
+
+        // Preserve backend error type identifier for form-level error handling
+        const responseData = error.response?.data;
+        if (responseData && typeof responseData === "object" && "title" in responseData) {
+            const backendTitle = (responseData as Record<string, unknown>).title;
+            if (typeof backendTitle === "string" && backendTitle.length > 0) {
+                apiError.title = backendTitle;
+            }
+        }
 
         // Never propagate backend error details to the UI layer
         return Promise.reject(apiError);

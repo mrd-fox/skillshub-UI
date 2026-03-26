@@ -184,31 +184,7 @@ function CourseCard(props: {
     const updatedLabel = formatUpdatedAt(props.course.updatedAt, t);
 
     return (
-        <Card
-            role="button"
-            tabIndex={props.disabled ? -1 : 0}
-            onClick={() => {
-                if (props.disabled) {
-                    return;
-                } else {
-                    props.onOpen();
-                }
-            }}
-            onKeyDown={(e) => {
-                if (props.disabled) {
-                    return;
-                } else {
-                    if (e.key === "Enter") {
-                        props.onOpen();
-                    } else if (e.key === " ") {
-                        props.onOpen();
-                    } else {
-                        // no-op
-                    }
-                }
-            }}
-            className={["relative transition", props.disabled ? "opacity-80" : "cursor-pointer hover:shadow-md"].join(" ")}
-        >
+        <Card className={["relative transition", props.disabled ? "opacity-80" : "hover:shadow-md"].join(" ")}>
             <div className="absolute right-3 top-3 z-10">
                 <Badge variant={statusVariant}>{statusLabel}</Badge>
             </div>
@@ -256,6 +232,15 @@ function CourseCard(props: {
                         <span className="text-xs text-muted-foreground">{t("tutor.open_editor")}</span>}
                 </div>
             </CardContent>
+
+            {!props.disabled && (
+                <button
+                    type="button"
+                    onClick={props.onOpen}
+                    aria-label={title}
+                    className="absolute inset-0 cursor-pointer rounded-[inherit] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary/60"
+                />
+            )}
         </Card>
     );
 }

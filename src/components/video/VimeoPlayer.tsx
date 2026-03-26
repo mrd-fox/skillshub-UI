@@ -185,7 +185,8 @@ export default function VimeoPlayer(props: Props) {
                 <iframe
                     src={iframeSrc}
                     className="absolute inset-0 h-full w-full"
-                    allow="autoplay; fullscreen; picture-in-picture"
+                    allow="fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
                     title="Vimeo player"
                     onLoad={() => {
